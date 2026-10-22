@@ -1,0 +1,134 @@
+---
+title: Taxomagik — rozszerzenie Chrome dla Taxomatic
+description: Narzędzia JPK_KR_PD i usprawnienia pracy księgowej zintegrowane z Taxomatic przez natywny interfejs aplikacji Echo2. Opublikowane w Chrome Web Store i dystrybuowane także jako self-hosted .crx.
+---
+
+# Taxomagik
+
+**Status:** Shipped · Chrome Web Store + self-hosted .crx  
+**Typ:** Browser extension / accounting  
+**Stack:** TypeScript, React, WXT, Chrome Manifest V3
+
+Punktem wyjścia dla Taxomagik było stworzenie wsparcia dla procesu mapowania kont księgowych na znaczniki JPK_KR_PD na lata **2026/2027**.
+
+Projekt przyjął formę rozszerzenia Chrome, które dodaje narzędzia do programu księgowego Taxomatic. Pomaga wybierać znaczniki JPK_KR_PD, sprawdzać plan kont i wykonywać powtarzalne operacje bez przechodzenia do osobnej aplikacji.
+
+Wtyczka została **opublikowana w Chrome Web Store**. Jest również dystrybuowana jako **self-hosted `.crx`** i używana przez wielu klientów.
+
+<ImageGallery />
+
+## Problem: oznaczyć konto to nie zawsze wybrać kod
+
+Punktem wyjścia było przypisywanie oficjalnych znaczników JPK_KR_PD do kont księgowych. Sam słownik jest rozbudowany, a właściwy wybór zależy od treści konta, rodzaju operacji i kontekstu planu.
+
+Czasem problem nie polega na znalezieniu właściwego znacznika. Jedno konto może gromadzić operacje, które wymagają różnych oznaczeń. Wtedy potrzebna jest reorganizacja, np. utworzenie dodatkowych kont analitycznych, albo dalsza weryfikacja przez księgowego.
+
+Chciałem ułatwić tę pracę tam, gdzie już jest wykonywana: bezpośrednio w Taxomatic. Obok wyboru znaczników pojawiły się więc sygnały walidacji, podpowiedzi numeracji i skróty do wyboru okresów księgowych.
+
+> [!SOLUTION]
+> Rozszerzenie dokłada własny interfejs do istniejącego programu. Użytkownik dostaje wygodniejszy wybór i dodatkowy kontekst, a zapis nadal odbywa się przez natywne mechanizmy Taxomatic.
+
+## Integracja bez potwierdzonego publicznego API
+
+Najtrudniejsza część nie dotyczyła samego panelu rozszerzenia. Najpierw musiałem zrozumieć, jak Taxomatic komunikuje zmiany między przeglądarką a serwerem.
+
+Analiza załadowanego klienta i ruchu sieciowego wskazała na **NextApp Echo2**. W badanym module planu kont nie znalazłem potwierdzonego publicznego API do odczytu kont i zapisu ich znaczników. Integracja wymagała więc pracy z istniejącym interfejsem i stanowym protokołem aplikacji. To ustalenie dotyczy badanego modułu, nie wszystkich możliwych integracji dostawcy.
+
+W ruchu sieciowym pojawiały się między innymi:
+
+| Mechanizm | Zaobserwowana rola |
+| --- | --- |
+| `Echo.AsyncMonitor` | Okresowe monitorowanie potrzeby synchronizacji. Sam ruch w tle nie oznacza zapisu konta. |
+| `Echo.Synchronize` | Przesyłanie zdarzeń kontrolek jako XML i odbieranie zmian interfejsu z serwera. |
+
+To zmienia sposób myślenia o integracji. Wybór opcji może najpierw aktualizować roboczy stan formularza po stronie serwera. Dopiero późniejsze kliknięcie „Zapisz” utrwala wynik.
+
+W kontrolowanym teście zmiany znacznika i przywrócenia poprzedniej wartości wystąpiło **16 żądań synchronizacji, ale tylko dwa końcowe zapisy**. Co więcej, ostatnie żądanie kliknięcia „Zapisz” nie zawierało już kodu znacznika — wartość została przekazana we wcześniejszych zdarzeniach.
+
+Skopiowanie pojedynczego requestu z DevTools nie dawało zatem samodzielnej operacji „ustaw znacznik”. Potrzebny był wcześniejszy stan formularza, właściwa kolejność zdarzeń i aktualne identyfikatory komponentów. Identyfikator kontrolki nie był też potwierdzonym, trwałym identyfikatorem konta.
+
+## Decyzja: natywny zapis i ponowny odczyt
+
+Zamiast budować zapis oparty na odtwarzaniu prywatnych żądań Echo, rozszerzenie korzysta z natywnych kontrolek Taxomatic.
+
+```text
+odczyt kontekstu konta
+  ↓
+wybór znacznika w Taxomagik
+  ↓
+uzupełnienie natywnych kontrolek i zapis
+  ↓
+ponowne otwarcie konta
+  ↓
+weryfikacja wszystkich sześciu pól znaczników
+```
+
+Jeżeli nie da się jednoznacznie rozpoznać konta albo dostępnej opcji, rozszerzenie pozostawia natywny formularz bez automatycznego zapisu.
+
+W tym projekcie kliknięcie przycisku nie mogło być definicją sukcesu. Dopiero ponowny odczyt pozwala sprawdzić, czy aplikacja zapisała oczekiwaną wartość.
+
+## Funkcjonalności
+
+### Wybór znaczników JPK_KR_PD
+
+Przy kontach pojawiają się skróty do znaczników rachunkowych i podatkowych. Picker udostępnia wyszukiwanie oraz trzy sposoby przeglądania słownika: listę płaską, kolumny Millera i drzewo.
+
+Kolumny pozwalają przechodzić przez kolejne poziomy hierarchii z widoczną ścieżką wyboru. Użytkownik kontroluje stronę Wn i Ma oraz sam zatwierdza zmianę.
+
+Picker porównuje opcje dostępne w bieżącym polu Taxomatic z własnym oficjalnym słownikiem. Rozbieżność kodu lub opisu jest oznaczana, a takiej pozycji nie można zastosować.
+
+### Lokalna pomoc w klasyfikacji podatkowej
+
+Asystent zadaje pytania o funkcję konta i treść operacji. Odpowiedzi pomagają zawęzić wybór; wynikiem może być sugestia znacznika, podziału konta, ewidencji pozabilansowej albo dalszej weryfikacji.
+
+Użytkownik może wybrać „Nie wiem”. Brak informacji pozostaje jawny, zamiast stawać się przypadkowym rozstrzygnięciem.
+
+**Asystent ma rolę doradczą.** Nie tworzy kont ani nie zapisuje swoich ustaleń w Taxomatic. Odpowiedzi istnieją w pamięci bieżącej rozmowy i znikają po jej zamknięciu. Samodzielny picker ma osobny, jawny zapis.
+
+### Filtrowanie i walidacja planu kont
+
+Rozszerzenie pomaga przeglądać plan i wyróżnia przypadki do sprawdzenia, m.in. powtórzone nazwy oraz sprzeczne dane konta. Ustawienia lokalne są rozdzielone według firmy i roku.
+
+Sygnały walidacji kierują uwagę użytkownika do konkretnych miejsc w planie, gdzie może być potrzebna korekta lub dokładniejsza analiza.
+
+### Widoczność użycia kont
+
+Na podstawie odczytanej migawki rozszerzenie wyróżnia konta używane i nieużywane. Wyszarzenie i dodatkowe oznaczenia pomagają orientować się w rozbudowanym drzewie.
+
+To informacja o użyciu w odczytanym zakresie, a nie zapewnienie, że konto nigdy nie było wykorzystywane.
+
+### Podpowiedzi numeracji analityk
+
+W formularzu dodawania konta można wstawić pierwszy wolny numer albo kolejny numer na końcu istniejącej numeracji. Podpowiedź wynika z rozpoznanego układu kont podrzędnych.
+
+Skrót uzupełnia pole. Utworzenie konta nadal zatwierdza użytkownik w natywnym formularzu.
+
+### Wybór okresu księgowego
+
+Przy parametrach raportów pojawia się wybór całego roku, bieżącego lub poprzedniego miesiąca oraz konkretnego miesiąca z listy. Rozszerzenie ustawia zakres w natywnych polach dat Taxomatic. Automatyczne generowanie raportu jest osobnym ustawieniem.
+
+## Wspólny rdzeń, wyraźne granice
+
+Silnik decyzji i interfejs asystenta są współdzielone z aplikacją JPK. Rozszerzenie ma jednak własny zakres odpowiedzialności: odczytuje kontekst otwartej karty, dodaje narzędzia i obsługuje integrację z Taxomatic.
+
+Rozdzielenie trybu doradczego od operacji zmieniających plan jest zapisane również w kontrakcie kodu. Wspólne komponenty nie oznaczają więc, że każdy klient dostaje te same możliwości zapisu.
+
+W lokalnym wydaniu do Chrome Web Store dane księgowe są przetwarzane lokalnie. Integracja z backendem JPK Helpera — logowanie, synchronizacja i eksport — jest w tym wariancie wyłączona.
+
+## Publikacja i dystrybucja
+
+Taxomagik wyszedł poza etap prototypu: został opublikowany w **Chrome Web Store** oraz jest dystrybuowany i używany przez **wielu klientów**.
+
+Drugim kanałem jest **self-hosted `.crx`**, z własną dystrybucją paczek i mechanizmem aktualizacji. Projekt obejmuje więc także przygotowanie wydania, aktualizacji i materiałów sklepowych, a nie tylko działający kod rozszerzenia.
+
+Poniżej zrzut opublikowanej strony rozszerzenia. Grafiki w galerii pochodzą z materiałów przygotowanych do wydania w Chrome Web Store.
+
+<ArticleImage filename="taxomagik-06-chrome-web-store.png" alt="Opublikowana strona Taxomagik w Chrome Web Store z logo, galerią i opisem rozszerzenia" />
+
+## Efekt i wnioski
+
+Efektem jest używane przez klientów rozszerzenie, które łączy narzędzia JPK_KR_PD z usprawnieniami codziennej pracy w istniejącym programie księgowym.
+
+Najważniejsza lekcja dotyczy integracji: **zanim zacznę automatyzować zapis, muszę wiedzieć, co w danym systemie naprawdę oznacza zapis**. Żądanie sieciowe, zmiana formularza i utrwalenie danych mogą być trzema różnymi etapami.
+
+Druga dotyczy samej domeny. Gdy struktura konta nie pozwala na jednoznaczne przypisanie znacznika, lepszym wynikiem jest wskazanie potrzeby podziału lub weryfikacji niż wymuszenie pozornie kompletnej odpowiedzi.

@@ -3,6 +3,7 @@
 // connected to the `orderhub-pos-wms` project without renaming that asset.
 export const projectLogoRegistry = {
   'bank-statement-converter': 'bank-statement-converter',
+  taxomagik: 'taxomagik',
   kukla2d: 'kukla2d',
   taxhelper: 'taxhelper',
   'repoatlas': 'repoatlas',

@@ -48,7 +48,41 @@
         ]
       },
       {
-  "index": "02",
+        "slug": "taxomagik",
+        "caseStudySlug": "taxomagik",
+        "category": "browser extension / accounting",
+        "tags": [
+          "shipped"
+        ],
+        "title": "Taxomagik",
+        "facts": [
+          "Chrome · Manifest V3",
+          "TypeScript",
+          "React",
+          "WXT",
+          "Echo2 integration"
+        ],
+        "anchor": "p7",
+        "description": "Rozszerzenie Chrome, którego punktem wyjścia było wsparcie procesu mapowania kont księgowych na znaczniki JPK_KR_PD na lata 2026/2027. Usprawnia pracę w Taxomatic: wybór znaczników, lokalna pomoc w klasyfikacji, walidacja planu kont i skróty do codziennych operacji. Integracja z aplikacją opartą na stanowym protokole Echo2, bez potwierdzonego publicznego API dla kont i znaczników.",
+        "outcome": "CHROME WEB STORE · SELF-HOSTED .CRX · WIELU KLIENTÓW",
+        "details": [
+          {
+            "label": "Problem",
+            "text": "Rozbudowany słownik znaczników, powtarzalne operacje i plan kont wymagający sprawdzenia w istniejącym programie księgowym."
+          },
+          {
+            "label": "Integracja",
+            "text": "Rozpoznanie protokołu Echo2 i sterowanie natywnymi kontrolkami Taxomatic z weryfikacją zapisanych wartości."
+          },
+          {
+            "label": "Efekt",
+            "text": "Opublikowana w Chrome Web Store i dystrybuowana także jako self-hosted .crx. Używana przez wielu klientów."
+          }
+        ],
+        "index": "02"
+      },
+      {
+  "index": "03",
   "slug": "kukla2d",
   "externalLink": {
     "provider": "github",
@@ -89,7 +123,7 @@
 },
       
        {
-  "index": "03",
+  "index": "04",
   "slug": "taxhelper",
   "caseStudySlug": "taxhelper",
   "category": "legal-tech",
@@ -123,7 +157,7 @@
 ]
       },
       {
-  "index": "04",
+  "index": "05",
   "slug": "repoatlas",
   "caseStudySlug": "repoatlas",
   "externalLink": {
@@ -160,7 +194,7 @@
 ]
       },
    {
-  "index": "05",
+  "index": "06",
   "slug": "orderhub-pos-wms",
   "caseStudySlug": "orderhub-pos-wms",
   "category": "retail operations",
@@ -193,7 +227,7 @@
   ]
 },
       {
-        "index": "06",
+        "index": "07",
         "slug": "gpt_img_2-spritesheet-processor",
         "caseStudySlug": "gpt_img_2-spritesheet-processor",
         "externalLink": {
