@@ -104,7 +104,7 @@
   "statement": {
     "kicker": "What I’m focusing on now",
     "title": "LLMs and agentic development.",
-    "text": "Most of my attention is currently on LLMs and agentic development. I keep up with new models, coding agents, and the tools around them, but I’m even more interested in what happens one level above: how to choose tools, **how to design repositories that agents can navigate efficiently, and how to build feedback loops that let them verify changes independently**.\n\nMany of these interests currently come together in **[RepoAtlas](/en/projects?caseStudy=repoatlas)**—a project I’m actively working on. As I build it, I’m also deepening my understanding of application architecture: `boundaries`, `dependency rules`, flows, module responsibilities, and ways to enforce these rules mechanically."
+    "text": "Most of my attention is currently on LLMs and agentic development. I keep up with new models, coding agents, and the tools around them, but I’m even more interested in what happens one level above: how to choose tools, **how to design repositories that agents can navigate efficiently, and how to build feedback loops that let them verify changes independently**.\n\nMany of these interests currently come together in **[MonoAtlas](/en/projects?caseStudy=mono-atlas)**—a project I’m actively working on. As I build it, I’m also deepening my understanding of application architecture: `boundaries`, `dependency rules`, flows, module responsibilities, and ways to enforce these rules mechanically."
   },
   "cta": {
     "eyebrow": "From a problem to a working solution",

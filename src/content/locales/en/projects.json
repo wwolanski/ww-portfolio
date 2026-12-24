@@ -16,34 +16,40 @@
     "projects": [
       {
         "index": "01",
-        "slug": "bank-statement-converter",
-        "caseStudySlug": "bank-statement-converter",
-        "category": "DOCUMENT PROCESSING",
+        "slug": "mono-atlas",
+        "caseStudySlug": "mono-atlas",
+        "externalLink": {
+          "provider": "github",
+          "href": "https://github.com/wwolanski/monoatlas"
+        },
+        "category": "developer tooling",
         "tags": [
-          "shipped"
+          "shipped",
+          "public-beta",
+          "in-development"
         ],
-        "title": "Bank Statement Converter",
-        "description": "A local application for an accounting firm. It converts non-standard bank statements—including HTML/MHTML, PDFs, and screenshots—into CSV files accepted by Taxomatic. The target format was reconstructed from examples provided by the client. The parser handles known structures and falls back to OCR when needed.",
+        "title": "MonoAtlas",
+        "description": "A framework for designing and maintaining the architecture of JavaScript and TypeScript repositories. It generates a project seed with an architecture contract, analyzes the dependency graph, and checks that the code respects the defined module boundaries and meets quality standards. It makes the codebase easier to navigate and gives AI agents a feedback loop so they can verify their changes and fix issues independently.",
         "facts": [
-          "Python",
-          "FastAPI",
-          "Parser",
-          "OCR"
+          "Architecture",
+          "TypeScript",
+          "Oxlint",
+          "Knip"
         ],
-        "outcome": "REAL PROBLEM · WORKING TOOL · MEASURABLE IMPACT",
-        "anchor": "p1",
+        "outcome": "One contract for generating and checking repository architecture",
+        "anchor": "p4",
         "details": [
           {
             "label": "Problem",
-            "text": "Manual re-entry of data from formats that Taxomatic does not accept directly."
+            "text": "In a fast-moving codebase, the rules that govern structure and dependencies can become unclear to developers and AI agents."
           },
           {
-            "label": "Decision",
-            "text": "Known bank formats → deterministic parsers. More difficult inputs → OCR or a multimodal model where appropriate."
+            "label": "Approach",
+            "text": "MonoAtlas generates a project from an architecture contract and checks detected dependencies and module boundaries against that contract."
           },
           {
-            "label": "Evidence",
-            "text": "The tool is actively used by several people as part of their daily workflow."
+            "label": "Outcome",
+            "text": "Checks flag specific violations as the code evolves. Navigation tools show code ownership, consumers, and related tests."
           }
         ]
       },
@@ -83,6 +89,39 @@
       },
       {
         "index": "03",
+        "slug": "bank-statement-converter",
+        "caseStudySlug": "bank-statement-converter",
+        "category": "DOCUMENT PROCESSING",
+        "tags": [
+          "shipped"
+        ],
+        "title": "Bank Statement Converter",
+        "description": "A local application for an accounting firm. It converts non-standard bank statements—including HTML/MHTML, PDFs, and screenshots—into CSV files accepted by Taxomatic. The target format was reconstructed from examples provided by the client. The parser handles known structures and falls back to OCR when needed.",
+        "facts": [
+          "Python",
+          "FastAPI",
+          "Parser",
+          "OCR"
+        ],
+        "outcome": "REAL PROBLEM · WORKING TOOL · MEASURABLE IMPACT",
+        "anchor": "p1",
+        "details": [
+          {
+            "label": "Problem",
+            "text": "Manual re-entry of data from formats that Taxomatic does not accept directly."
+          },
+          {
+            "label": "Decision",
+            "text": "Known bank formats → deterministic parsers. More difficult inputs → OCR or a multimodal model where appropriate."
+          },
+          {
+            "label": "Evidence",
+            "text": "The tool is actively used by several people as part of their daily workflow."
+          }
+        ]
+      },
+      {
+        "index": "04",
         "slug": "kukla2d",
         "externalLink": {
           "provider": "github",
@@ -122,7 +161,7 @@
         ]
       },
       {
-        "index": "04",
+        "index": "05",
         "slug": "taxhelper",
         "caseStudySlug": "taxhelper",
         "category": "legal-tech",
@@ -152,43 +191,6 @@
           {
             "label": "Role of AI",
             "text": "Generative AI is meant to help where interpretation or synthesis is needed, but not to replace the sources, the parser, or deterministic rules."
-          }
-        ]
-      },
-      {
-        "index": "05",
-        "slug": "repoatlas",
-        "caseStudySlug": "repoatlas",
-        "externalLink": {
-          "provider": "vercel",
-          "href": "https://vercel.com/"
-        },
-        "category": "developer tooling",
-        "tags": [
-          "in-development"
-        ],
-        "title": "RepoAtlas",
-        "description": "An educational tool for designing repository architecture. It lets you start from a ready-made blueprint, adjust decisions about structure, boundaries, modules, and technologies, and then see how those choices affect the resulting repository layout.",
-        "facts": [
-          "React Flow",
-          "decision-first",
-          "data-driven",
-          "JSON / Markdown"
-        ],
-        "outcome": "Architecture as a set of decisions · eventually also enforced mechanically",
-        "anchor": "p4",
-        "details": [
-          {
-            "label": "Problem",
-            "text": "Architecture is hard to understand, design, and maintain consistently over time. People have to contend with overlapping approaches; coding agents have to navigate ambiguous patterns and a repository that grows increasingly chaotic."
-          },
-          {
-            "label": "Approach",
-            "text": "RepoAtlas describes architecture as a set of decisions about structure, boundaries, modules, flows, and technologies. A blueprint provides a starting point that can later be adapted to a specific project."
-          },
-          {
-            "label": "Outcome",
-            "text": "A repeatable structure helps people understand the system faster and makes it easier for AI agents to understand and navigate the code, use ASTs, LSP, or semantic search, and preserve existing patterns. Mechanically enforcing the same rules as far as possible creates a feedback loop."
           }
         ]
       },

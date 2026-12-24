@@ -6,7 +6,7 @@ export const projectLogoRegistry = {
   taxomagik: 'taxomagik',
   kukla2d: 'kukla2d',
   taxhelper: 'taxhelper',
-  'repoatlas': 'repoatlas',
+  'mono-atlas': 'mono-atlas',
   'orderhub-pos-wms': 'ohub',
   'gpt_img_2-spritesheet-processor': 'gpt_img_2-spritesheet-processor',
 } as const satisfies Readonly<Record<string, string>>;

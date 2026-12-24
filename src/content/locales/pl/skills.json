@@ -71,9 +71,9 @@
         "icon": "code"
       },
       {
-        "title": "RepoAtlas",
+        "title": "MonoAtlas",
         "label": "Zmiana modelu",
-        "projectSlug": "repoatlas",
+        "projectSlug": "mono-atlas",
         "icon": "branch"
       }
     ],

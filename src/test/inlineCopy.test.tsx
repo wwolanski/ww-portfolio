@@ -6,8 +6,8 @@ import { withBasePath } from '../routing/basePath';
 
 describe('withBasePath', () => {
   it('prefixes root-relative content links for a repository deployment', () => {
-    expect(withBasePath('/pl/projects?caseStudy=repoatlas', '/ww-portfolio/'))
-      .toBe('/ww-portfolio/pl/projects?caseStudy=repoatlas');
+    expect(withBasePath('/pl/projects?caseStudy=mono-atlas', '/ww-portfolio/'))
+      .toBe('/ww-portfolio/pl/projects?caseStudy=mono-atlas');
   });
 
   it('does not alter external, hash, or already-prefixed links', () => {
@@ -36,15 +36,15 @@ describe('InlineCopy', () => {
   });
 
   it('renders Markdown links with nested formatting and a decorative arrow', () => {
-    const { container } = render(<InlineCopy copy="**[RepoAtlas](/pl/projects?caseStudy=repoatlas)**" />);
+    const { container } = render(<InlineCopy copy="**[MonoAtlas](/pl/projects?caseStudy=mono-atlas)**" />);
     const link = container.querySelector<HTMLAnchorElement>('a.inline-copy__link');
 
-    expect(link).toHaveAttribute('href', '/pl/projects?caseStudy=repoatlas');
-    expect(link).toHaveAccessibleName('RepoAtlas');
+    expect(link).toHaveAttribute('href', '/pl/projects?caseStudy=mono-atlas');
+    expect(link).toHaveAccessibleName('MonoAtlas');
     expect(link?.parentElement).toHaveClass('inline-copy__strong');
     expect(link?.querySelector('.content-link__icon')).toHaveAttribute('aria-hidden', 'true');
     expect(container.querySelectorAll('.content-link__icon')).toHaveLength(1);
-    expect(container.textContent).toBe('RepoAtlas');
+    expect(container.textContent).toBe('MonoAtlas');
   });
 
   it('keeps links inside code, malformed links, and unsafe links as text', () => {

@@ -162,9 +162,9 @@ describe('v7 detail visuals', () => {
     expect(workflowIntro.textContent).not.toContain('**');
   });
 
-  it('renders localized RepoAtlas links to the case study', () => {
+  it('renders localized MonoAtlas links to the case study', () => {
     const about = renderAppAt('/pl/about');
-    const aboutLink = about.container.querySelector<HTMLAnchorElement>('a[href="/pl/projects?caseStudy=repoatlas"]');
+    const aboutLink = about.container.querySelector<HTMLAnchorElement>('a[href="/pl/projects?caseStudy=mono-atlas"]');
 
     expect(aboutLink).toBeInTheDocument();
     if (!aboutLink) {
@@ -174,7 +174,7 @@ describe('v7 detail visuals', () => {
     about.unmount();
 
     const skills = renderAppAt('/pl/skills');
-    const skillsLink = skills.container.querySelector<HTMLAnchorElement>('a[href="/pl/projects?caseStudy=repoatlas"]');
+    const skillsLink = skills.container.querySelector<HTMLAnchorElement>('a[href="/pl/projects?caseStudy=mono-atlas"]');
 
     expect(skillsLink).toBeInTheDocument();
     if (!skillsLink) {

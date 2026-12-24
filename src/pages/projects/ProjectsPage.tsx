@@ -22,7 +22,8 @@ export function ProjectsPageContent({ site, showProjectDetails = true }: Project
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
   const triggerRef = useRef<HTMLButtonElement | null>(null);
-  const activeProjectSlug = searchParams.get('caseStudy');
+  const requestedProjectSlug = searchParams.get('caseStudy');
+  const activeProjectSlug = requestedProjectSlug === 'repoatlas' ? 'mono-atlas' : requestedProjectSlug;
   const activeProject = content.selected.projects.find((project) => project.slug === activeProjectSlug) ?? null;
 
   const openProject = useCallback((project: Project, trigger: HTMLButtonElement) => {

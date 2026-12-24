@@ -64,9 +64,10 @@ afterEach(() => {
 });
 
 describe('project content system', () => {
-  it('resolves the OrderHub logo through the slug-bound logo directory', () => {
+  it('resolves project logos through the slug-bound logo directories', () => {
     expect(getProjectLogo('orderhub-pos-wms')).toMatch(/\/img\/logos\/ohub\//);
     expect(getProjectLogo('bank-statement-converter')).toMatch(/\/img\/logos\/bank-statement-converter\//);
+    expect(getProjectLogo('mono-atlas')).toMatch(/\/img\/logos\/mono-atlas\/mono-atlas\.logo\.png$/);
   });
 
   it('renders the discontinued project as a regular list row with actions for every project', () => {
@@ -379,6 +380,25 @@ describe('project content system', () => {
     );
 
     expect(await screen.findByRole('dialog')).toBeInTheDocument();
+  });
+
+  it.each(['mono-atlas', 'repoatlas'])('opens MonoAtlas and its updated gallery from the %s URL', async (slug) => {
+    const user = userEvent.setup();
+    render(
+      <MemoryRouter initialEntries={[`/pl/projects?caseStudy=${slug}`]}>
+        <ThemeProvider><ProjectsPageContent site={polishSite} /></ThemeProvider>
+      </MemoryRouter>,
+    );
+
+    const dialog = await screen.findByRole('dialog');
+    expect(await within(dialog).findByRole('heading', { level: 1, name: 'MonoAtlas' })).toBeInTheDocument();
+
+    const galleryCopy = polishSite.messages.content.imageGallery;
+    const gallery = within(dialog).getByRole('region', { name: galleryCopy.label });
+    expect(within(gallery).getByRole('img')).toHaveAttribute('src', expect.stringContaining('monoatlas-rules.png'));
+    expect(within(gallery).getByText('1/2')).toBeInTheDocument();
+    await user.click(within(gallery).getByRole('button', { name: galleryCopy.next }));
+    expect(within(gallery).getByRole('img')).toHaveAttribute('src', expect.stringContaining('monoatlas-structure.png'));
   });
 
   it('closes the modal when the backdrop is clicked', async () => {

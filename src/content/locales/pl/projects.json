@@ -16,34 +16,40 @@
     "projects": [
       {
         "index": "01",
-        "slug": "bank-statement-converter",
-        "caseStudySlug": "bank-statement-converter",
-        "category": "DOCUMENT PROCESSING",
+        "slug": "mono-atlas",
+        "caseStudySlug": "mono-atlas",
+        "externalLink": {
+          "provider": "github",
+          "href": "https://github.com/wwolanski/monoatlas"
+        },
+        "category": "developer tooling",
         "tags": [
-          "shipped"
+          "shipped",
+          "public-beta",
+          "in-development"
         ],
-        "title": "Konwerter wyciągów bankowych",
-        "description": "Lokalna aplikacja dla firmy księgowej. Zamienia nietypowe wyciągi bankowe — m.in. HTML/MHTML, PDF lub zrzuty ekranu — na CSV akceptowany przez program Taxomatic. Format docelowy został odtworzony z przykładów dostarczonych przez klienta. Parser obsługuje znane struktury, fallback do OCR.",
+        "title": "MonoAtlas",
+        "description": "Framework do projektowania i utrzymywania architektury repozytoriów JavaScript i TypeScript. Generuje seed projektu wraz z kontraktem architektonicznym, analizuje graf zależności i sprawdza, czy kod przestrzega ustalonych granic modułów i standardów jakości. Ułatwia nawigację po codebase i zapewnia agentom AI pętlę informacji zwrotnej, dzięki której mogą samodzielnie sprawdzać i poprawiać swoje zmiany.",
         "facts": [
-          "Python",
-          "FastAPI",
-          "Parser",
-          "OCR"
+          "Architektura",
+          "TypeScript",
+          "Oxlint",
+          "Knip"
         ],
-        "outcome": "REALNY PROBLEM · DZIAŁAJĄCE NARZĘDZIE · MIERZALNY EFEKT",
-        "anchor": "p1",
+        "outcome": "Jeden kontrakt do generowania i sprawdzania architektury",
+        "anchor": "p4",
         "details": [
           {
             "label": "Problem",
-            "text": "Ręczne przepisywanie danych z formatów, których Taxomatic nie przyjmuje bezpośrednio."
+            "text": "W szybko rozwijanym repozytorium reguły dotyczące struktury i zależności łatwo przestają być jasne dla programistów i agentów AI."
           },
           {
-            "label": "Decyzja",
-            "text": "Znane banki → parsery deterministyczne. Trudniejsze wejścia → OCR / model multimodalny tam, gdzie ma to sens."
+            "label": "Podejście",
+            "text": "MonoAtlas generuje projekt na podstawie kontraktu architektonicznego i sprawdza wykryte zależności oraz granice modułów względem tego kontraktu."
           },
           {
             "label": "Efekt",
-            "text": "Narzędzie jest realnie używane przez kilka osób w codziennym procesie."
+            "text": "Kontrole wskazują konkretne naruszenia podczas pracy nad kodem. Narzędzia do nawigacji pokazują właściciela kodu, miejsca jego użycia i powiązane testy."
           }
         ]
       },
@@ -82,7 +88,40 @@
         "index": "02"
       },
       {
-  "index": "03",
+        "index": "03",
+        "slug": "bank-statement-converter",
+        "caseStudySlug": "bank-statement-converter",
+        "category": "DOCUMENT PROCESSING",
+        "tags": [
+          "shipped"
+        ],
+        "title": "Konwerter wyciągów bankowych",
+        "description": "Lokalna aplikacja dla firmy księgowej. Zamienia nietypowe wyciągi bankowe — m.in. HTML/MHTML, PDF lub zrzuty ekranu — na CSV akceptowany przez program Taxomatic. Format docelowy został odtworzony z przykładów dostarczonych przez klienta. Parser obsługuje znane struktury, fallback do OCR.",
+        "facts": [
+          "Python",
+          "FastAPI",
+          "Parser",
+          "OCR"
+        ],
+        "outcome": "REALNY PROBLEM · DZIAŁAJĄCE NARZĘDZIE · MIERZALNY EFEKT",
+        "anchor": "p1",
+        "details": [
+          {
+            "label": "Problem",
+            "text": "Ręczne przepisywanie danych z formatów, których Taxomatic nie przyjmuje bezpośrednio."
+          },
+          {
+            "label": "Decyzja",
+            "text": "Znane banki → parsery deterministyczne. Trudniejsze wejścia → OCR / model multimodalny tam, gdzie ma to sens."
+          },
+          {
+            "label": "Efekt",
+            "text": "Narzędzie jest realnie używane przez kilka osób w codziennym procesie."
+          }
+        ]
+      },
+      {
+  "index": "04",
   "slug": "kukla2d",
   "externalLink": {
     "provider": "github",
@@ -121,9 +160,8 @@
     }
   ]
 },
-      
-       {
-  "index": "04",
+      {
+  "index": "05",
   "slug": "taxhelper",
   "caseStudySlug": "taxhelper",
   "category": "legal-tech",
@@ -157,43 +195,6 @@
 ]
       },
       {
-  "index": "05",
-  "slug": "repoatlas",
-  "caseStudySlug": "repoatlas",
-  "externalLink": {
-    "provider": "vercel",
-    "href": "https://vercel.com/"
-  },
-  "category": "developer tooling",
-  "tags": [
-    "in-development"
-  ],
-  "title": "RepoAtlas",
-  "description": "Narzędzie edukacyjno-projektowe do architektury repozytoriów. Pozwala zacząć od gotowego blueprintu, zmieniać decyzje dotyczące struktury, granic, modułów i technologii, a następnie zobaczyć ich wpływ na wynikowy układ repozytorium.",
-  "facts": [
-    "React Flow",
-    "decision-first",
-    "data-driven",
-    "JSON / Markdown"
-  ],
-  "outcome": "Architektura jako zestaw decyzji · docelowo także mechanicznie egzekwowanych",
-  "anchor": "p4",
-"details": [
-  {
-    "label": "Problem",
-    "text": "Architekturę trudno jednocześnie zrozumieć, zaprojektować i później konsekwentnie utrzymać. Dla człowieka problemem jest mnogość nakładających się podejść, a dla coding agents niejednoznaczne wzorce i rosnący chaos w repozytorium."
-  },
-  {
-    "label": "Podejście",
-    "text": "RepoAtlas opisuje architekturę jako zestaw decyzji dotyczących struktury, granic, modułów, przepływów i technologii. Blueprint daje punkt startowy, który można później dostosować do konkretnego projektu."
-  },
-  {
-    "label": "Efekt",
-    "text": "Powtarzalna struktura pomaga człowiekowi szybciej zrozumieć system, a agentom AI łatwiej zrozumieć i odnajdywać kod, korzystać z AST, LSP czy semantic search i utrzymywać istniejące wzorce. Możliwie mechaniczne egzekwowanie tych samych zasad tworzy feedback loop."
-  }
-]
-      },
-   {
   "index": "06",
   "slug": "orderhub-pos-wms",
   "caseStudySlug": "orderhub-pos-wms",

@@ -1,15 +1,15 @@
 ---
-title: RepoAtlas
-description: Wizualne narzędzie do nauki, projektowania i docelowo mechanicznego egzekwowania architektury repozytorium.
+title: MonoAtlas
+description: Od wizualnego projektowania architektury do sprawdzania granic modułów i zależności w repozytoriach JavaScript i TypeScript.
 ---
 
-# RepoAtlas
+# MonoAtlas
 
-**Status:** In development  
+**Status:** Public beta · in development  
 **Typ:** Developer tooling  
 **Stack:** React, Typescript
 
-RepoAtlas to narzędzie do nauki, projektowania i docelowo egzekwowania architektury repozytorium.
+MonoAtlas wyrósł z wizualnego narzędzia do nauki i projektowania architektury repozytorium. To case study opisuje, jak powstał jego model architektury i jak doprowadził do sprawdzania reguł w kodzie.
 
 <ImageGallery />
 
@@ -22,7 +22,7 @@ Dokładając do tego jeszcze frameworki, biblioteki czy różne poziomy ziarnist
 2. Po drugie, przy pracy z coding agents brak jasno ustalonej struktury od dnia pierwszego bardzo szybko zaczyna być widoczny w całym repo. Jeżeli podobne problemy są rozwiązywane za każdym razem trochę inaczej, kolejne modele dostają coraz mniej jednoznaczny kontekst. *W efekcie prowadzi to do pogorszenia ich wydajności i większego zużycia tokenów* — a to z kolei jeszcze bardziej nasila problem nr. 1.
 
 >[!SOLUTION]
->RepoAtlas ma pomóc najpierw tę architekturę zobaczyć, zrozumieć, później ją zaprojektować, a następnie część ustaleń zamienić w mechaniczne reguły pilnujące implementacji.
+>MonoAtlas miał pomóc najpierw tę architekturę zobaczyć, zrozumieć, później ją zaprojektować, a następnie część ustaleń zamienić w mechaniczne reguły pilnujące implementacji.
 
 ## Problem
 
@@ -91,7 +91,7 @@ server state
 
 Te decyzje dotyczą różnych części systemu i mogą istnieć jednocześnie.
 
-To stało się później jednym z głównych problemów samego modelu danych RepoAtlasu.
+To stało się później jednym z głównych problemów modelu danych projektu MonoAtlas.
 
 ### Przy coding agents niespójność rośnie szybciej
 
@@ -132,7 +132,7 @@ W klasycznym developmentcie taki drift również się zdarza.
 
 ## Pomysł
 
-RepoAtlas ma działać w trzech etapach:
+Założyłem, że MonoAtlas będzie działał w trzech etapach.
 
 ```text
 zrozumieć
@@ -150,17 +150,17 @@ Trzeci ma połączyć ten model z kodem. Jeżeli dana decyzja może zostać spra
 
 ### Blueprint jako punkt startowy
 
-Obecna wersja RepoAtlasu zawiera kilka reference blueprintów, między innymi warianty feature-first, layered i hexagonal.
+Wersja opisana w tej części zawierała kilka reference blueprintów, między innymi warianty feature-first, layered i hexagonal.
 
 Blueprint nie jest jednak gotowym drzewem do bezmyślnego skopiowania. Zawiera zestaw decyzji, możliwe warianty, rozszerzenia i technologie.
 
 Można więc zacząć od działającej struktury, a później zobaczyć, jak zmienia się ona po podjęciu kolejnych decyzji.
 
-RepoAtlas pokazuje dziś nie tylko strukturę repo, ale też między innymi policies, scenariuszowe flow, technologie oraz różnice pomiędzy wariantami.
+MonoAtlas pokazywał strukturę repozytorium, polityki, przykładowe przepływy, technologie i różnice pomiędzy wariantami.
 
 ## Pierwszy model był oparty na presetach
 
-Na początku RepoAtlas reprezentował architekturę bardziej jak gotowy wariant.
+Na początku MonoAtlas reprezentował architekturę bardziej jak gotowy wariant.
 
 W uproszczeniu:
 
@@ -190,7 +190,7 @@ Ten model nie był prosty. Już wtedy obsługiwał rozszerzenia, warianty, modul
 
 Przez pewien czas działało to dobrze.
 
-Problem pojawił się właśnie dlatego, że możliwości RepoAtlasu zaczęły rosnąć.
+Problem pojawił się właśnie dlatego, że możliwości projektu MonoAtlas zaczęły rosnąć.
 
 ## Preset zaczął zawierać za dużo decyzji naraz
 
@@ -269,7 +269,7 @@ To doprowadziło do największej jak dotąd migracji w projekcie.
 
 ## Migracja do decision-first
 
-W sierpniu przebudowany został główny model danych RepoAtlasu.
+W sierpniu przebudowany został główny model danych projektu MonoAtlas.
 
 Zamiast traktować architekturę przede wszystkim jako wybór gotowego wariantu, nowy model traktuje ją jako kompozycję decyzji.
 
@@ -339,7 +339,7 @@ Jeżeli użytkownik wybiera:
 domain presence = present
 ```
 
-RepoAtlas nie traktuje tego wyłącznie jako polecenia dodania:
+Model projektu MonoAtlas reprezentuje tę decyzję szerzej niż samo dodanie katalogu:
 
 ```text
 model/
@@ -361,7 +361,7 @@ To był ważny krok od katalogu gotowych struktur do narzędzia, które próbuje
 
 ## Dlaczego spójność od początku ma znaczenie dla GenAI
 
-RepoAtlas zaczął też coraz mocniej łączyć się z drugim problemem, czyli pracą coding agents.
+MonoAtlas zaczął też coraz mocniej łączyć się z drugim problemem, czyli pracą coding agents.
 
 Modele generatywne działają w dużej mierze przez przewidywanie kolejnych elementów na podstawie kontekstu. Określenie ich jako bardzo rozbudowanego autocomplete jest uproszczeniem, ale w tym przypadku dobrze pokazuje problem.
 
@@ -410,7 +410,7 @@ Im bardziej przewidywalne są nazwy, granice i publiczne API, tym łatwiej zawę
 
 W praktyce może to oznaczać mniej niepotrzebnie czytanych plików i mniej kontekstu potrzebnego do wykonania zmiany.
 
-Z tego powodu RepoAtlas ma największy sens na początku projektu, zanim w repo pojawi się kilka konkurencyjnych konwencji.
+Z tego powodu MonoAtlas ma największy sens na początku projektu, zanim w repo pojawi się kilka konkurencyjnych konwencji.
 
 ## Sam projekt architektury nie wystarcza
 
@@ -547,34 +547,30 @@ custom checks
 → reguły wynikające bezpośrednio z blueprintu
 ```
 
-RepoAtlas może określać, jakie zasady wynikają z wybranego modelu architektury i jak powinny zostać sprawdzone.
+MonoAtlas może określać, jakie zasady wynikają z wybranego modelu architektury i jak powinny zostać sprawdzone.
 
 Wtedy ta sama decyzja, która wcześniej wpłynęła na strukturę projektu, może później stać się częścią kontroli utrzymującej tę strukturę podczas dalszej pracy.
 
 ## Gdzie projekt jest teraz
 
-Obecna wersja obejmuje przede wszystkim naukę i projektowanie.
+Pierwsza wersja obejmowała przede wszystkim naukę i projektowanie. Można było wybrać blueprint, zmieniać decyzje, konfigurować rozszerzenia, moduły i technologie oraz oglądać wynikową strukturę, polityki i przepływy.
 
-Można wybrać blueprint, zmieniać decyzje, konfigurować extensions, moduły i technologie oraz oglądać wynikową strukturę, polityki i przepływy.
+Model oparty na decyzjach zastąpił wcześniejszy system oparty głównie na pakietach i topologiach. Kolejnym krokiem było połączenie tego modelu z kodem, żeby reguły dawały informację zwrotną w trakcie implementacji.
 
-Projekt działa już na nowym modelu decision-first, który zastąpił wcześniejszy system oparty głównie na pakietach i topologiach.
-
-Do 1.0 ma dojść pierwsza praktyczna warstwa checkerów. Nie pełny system analizujący każdy aspekt codebase, tylko wystarczający zestaw reguł, żeby połączyć projekt architektury z rzeczywistym feedback loopem podczas implementacji.
-
-Dalszy kierunek obejmuje generowanie startowej struktury projektu, integrację z CLI i CI oraz pomoc LLM przy dobieraniu blueprintu, rozszerzeń i technologii na podstawie opisu aplikacji.
+Obecna wersja generuje szkielet projektu wraz z kontraktem architektonicznym. CLI sprawdza strukturę i wykryte zależności względem kontraktu oraz uruchamia włączone kontrole jakości. Aplikacja webowa pozwala konfigurować strukturę projektu i przeglądać bibliotekę reguł.
 
 
 ## Rzeczy, które wyniosłem z projektu
 
 ### Dużo lepiej rozumiem architekturę jako system decyzji
 
-RepoAtlas uporządkował mi różnicę między strukturą katalogów a samą architekturą. Foldery są tylko jednym z efektów. Znaczenie przede wszystkim mają odpowiedzialności, granice, kierunki zależności, publiczne API i przepływy.
+Praca nad projektem MonoAtlas uporządkowała mi różnicę między strukturą katalogów a samą architekturą. Foldery są tylko jednym z efektów. Znaczenie przede wszystkim mają odpowiedzialności, granice, kierunki zależności, publiczne API i przepływy.
 
 Lepiej rozumiem też, że feature-first, layered, hexagonal czy DDD nie zawsze są konkurencyjnymi wyborami. Mogą opisywać różne aspekty tej samej aplikacji.
 
 ### Lepiej rozumiem, jak agenci znajdują i interpretują kod
 
-Praca nad RepoAtlasem mocno poszerzyła moje spojrzenie na to, jak coding agents poruszają się po repozytorium.
+Praca nad projektem MonoAtlas mocno poszerzyła moje spojrzenie na to, jak coding agents poruszają się po repozytorium.
 
 W zależności od narzędzia mogą korzystać z semantic search, AST, LSP, symbol resolution, code graphów, grep/ripgrep, wyszukiwania tekstowego i innych mechanizmów zawężania kontekstu.
 
@@ -610,4 +606,4 @@ To mocno zmieniło moje podejście do architektury w AI-native workflow. Nie jes
 
 ---
 
-RepoAtlas rozwija się właśnie w tym kierunku: od wizualnego opisu architektury do modelu, który może później pomagać utrzymać ją podczas pracy z generowanym kodem.
+W MonoAtlas wizualny opis architektury rozwinął się w kontrakt, który pomaga utrzymać tę architekturę podczas pracy z generowanym kodem.
