@@ -29,7 +29,8 @@
           "in-development"
         ],
         "title": "MonoAtlas",
-        "description": "Framework do projektowania i utrzymywania architektury repozytoriów JavaScript i TypeScript. Generuje seed projektu wraz z kontraktem architektonicznym, analizuje graf zależności i sprawdza, czy kod przestrzega ustalonych granic modułów i standardów jakości. Ułatwia nawigację po codebase i zapewnia agentom AI pętlę informacji zwrotnej, dzięki której mogą samodzielnie sprawdzać i poprawiać swoje zmiany.",
+        "description": "Framework do projektowania i utrzymywania architektury repozytoriów JavaScript i TypeScript.",
+        "descriptionDetail": "Generuje seed projektu wraz z kontraktem architektonicznym, analizuje graf zależności i sprawdza, czy kod przestrzega ustalonych granic modułów i standardów jakości. Ułatwia nawigację po codebase i zapewnia agentom AI pętlę informacji zwrotnej, dzięki której mogą samodzielnie sprawdzać i poprawiać swoje zmiany.",
         "facts": [
           "Architektura",
           "TypeScript",
@@ -69,7 +70,8 @@
           "Echo2 integration"
         ],
         "anchor": "p7",
-        "description": "Rozszerzenie Chrome, którego punktem wyjścia było wsparcie procesu mapowania kont księgowych na znaczniki JPK_KR_PD na lata 2026/2027. Usprawnia pracę w Taxomatic: wybór znaczników, lokalna pomoc w klasyfikacji, walidacja planu kont i skróty do codziennych operacji. Integracja z aplikacją opartą na stanowym protokole Echo2, bez potwierdzonego publicznego API dla kont i znaczników.",
+        "description": "Rozszerzenie Chrome do mapowania kont księgowych na znaczniki JPK_KR_PD.",
+        "descriptionDetail": "Powstało z myślą o oznaczaniu kont na lata 2026/2027. Ułatwia wybór znaczników, wspiera lokalną klasyfikację, waliduje plan kont i dodaje skróty do codziennych operacji w Taxomatic. Integracja z aplikacją opartą na stanowym protokole Echo2, bez potwierdzonego publicznego API dla kont i znaczników.",
         "outcome": "CHROME WEB STORE · SELF-HOSTED .CRX · WIELU KLIENTÓW",
         "details": [
           {
@@ -96,7 +98,8 @@
           "shipped"
         ],
         "title": "Konwerter wyciągów bankowych",
-        "description": "Lokalna aplikacja dla firmy księgowej. Zamienia nietypowe wyciągi bankowe — m.in. HTML/MHTML, PDF lub zrzuty ekranu — na CSV akceptowany przez program Taxomatic. Format docelowy został odtworzony z przykładów dostarczonych przez klienta. Parser obsługuje znane struktury, fallback do OCR.",
+        "description": "Lokalna aplikacja do konwersji nietypowych wyciągów bankowych na CSV dla Taxomatic.",
+        "descriptionDetail": "Powstała dla firmy księgowej i obsługuje m.in. HTML/MHTML, PDF oraz zrzuty ekranu. Format docelowy został odtworzony z przykładów dostarczonych przez klienta. Parser obsługuje znane struktury, a w pozostałych przypadkach korzysta z OCR.",
         "facts": [
           "Python",
           "FastAPI",
@@ -134,7 +137,8 @@
     "in-development"
   ],
   "title": "Kukla2D",
-  "description": "Browser-based animator postaci 2D tworzony z myślą o assetach do gier. Ma upraszczać cały proces — od przygotowania postaci, przez rigging i animację, po eksport — a docelowo połączyć klasyczne narzędzia animacyjne z generative AI.",
+  "description": "Przeglądarkowy edytor animacji postaci 2D do gier.",
+  "descriptionDetail": "Ma upraszczać cały proces — od przygotowania postaci, przez rigging i animację, po eksport — a docelowo połączyć klasyczne narzędzia animacyjne z generative AI.",
   "facts": [
     "Browser-based",
     "React",
@@ -169,7 +173,8 @@
     "in-development"
   ],
   "title": "TaxHelper",
-  "description": "System budowany pod wiarygodne ustalanie stawek VAT. Zamiast pytać LLM bezpośrednio o odpowiedź, strukturyzuje źródła prawa, rozwiązuje odwołania między przepisami i przygotowuje dane pod deterministyczny rule engine.",
+  "description": "System budowany pod wiarygodne ustalanie stawek VAT.",
+  "descriptionDetail": "Zamiast pytać LLM bezpośrednio o odpowiedź, strukturyzuje źródła prawa, rozwiązuje odwołania między przepisami i przygotowuje dane pod deterministyczny rule engine.",
   "facts": [
     "Python",
     "FastAPI",
@@ -203,7 +208,8 @@
     "prototype-paused"
   ],
   "title": "OrderHub POS/WMS",
-  "description": "Prototyp systemu retailowego wynikający bezpośrednio z pracy przy order pickingu. Próba połączenia produktów, stanów, ofert, kanałów sprzedaży, zamówień i pickingu w jeden spójny model zamiast kolejnego niezależnego narzędzia.",
+  "description": "Prototyp systemu do obsługi sprzedaży, magazynu i kompletacji zamówień.",
+  "descriptionDetail": "Pomysł wynika bezpośrednio z pracy przy order pickingu. Projekt sprawdza, jak połączyć produkty, stany, oferty, kanały sprzedaży, zamówienia i picking w jeden spójny model.",
   "facts": [
     "domain modeling",
     "2D store graph",
@@ -241,7 +247,8 @@
           "public-beta"
         ],
         "title": "GPT IMG-2 SPRITESHEET PROCESSOR",
-        "description": "Próba stabilizowania AI-generated spritesheetów za pomocą segmentacji i modeli vision. Rezultaty nie osiągnęły potrzebnej jakości, więc eksperyment zakończył się zmianą modelu problemu.",
+        "description": "Eksperyment ze stabilizacją spritesheetów generowanych przez AI.",
+        "descriptionDetail": "Do stabilizacji wykorzystałem segmentację i modele wizyjne. Rezultaty nie osiągnęły potrzebnej jakości, więc eksperyment zakończył się zmianą modelu problemu.",
         "facts": [
           "Python",
           "gpt-img-2",

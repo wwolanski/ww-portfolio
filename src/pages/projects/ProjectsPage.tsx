@@ -113,12 +113,16 @@ function ProjectRow({ project, site, showProjectDetails, onOpen }: ProjectRowPro
             <ArrowUpRight aria-hidden="true" />
           </button>
         </div>
-        <p><InlineCopy copy={project.description} /></p>
+        <div className="project-description">
+          <p className="project-description__summary"><InlineCopy copy={project.description} /></p>
+          {project.descriptionDetail && (
+            <p className="project-description__detail"><InlineCopy copy={project.descriptionDetail} /></p>
+          )}
+        </div>
         <div className="project-facts-row">
           <ul>{project.facts.map((fact) => <li key={fact} className="tag-chip"><InlineCopy copy={fact} /></li>)}</ul>
           <ProjectResourceAction project={project} locale={site.locale} messages={site.messages} />
         </div>
-        <strong><InlineCopy copy={project.outcome} /></strong>
         {showProjectDetails && (
           <div className="project-details" id={project.anchor}>
             {project.details.map((detail) => <div key={detail.label}><b><InlineCopy copy={detail.label} /></b><span><InlineCopy copy={detail.text} /></span></div>)}

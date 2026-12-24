@@ -123,11 +123,12 @@ const projectSchema = object({
   }),
   title: string,
   description: string,
+  descriptionDetail: string,
   facts: stringArray,
   outcome: string,
   anchor: string,
   details: array(object({ label: string, text: string })),
-}, { optional: ['caseStudySlug', 'externalLink'] });
+}, { optional: ['caseStudySlug', 'externalLink', 'descriptionDetail'] });
 
 export const projectsContentSchema = object({
   hero: heroSchema,

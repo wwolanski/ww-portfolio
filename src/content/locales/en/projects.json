@@ -29,7 +29,8 @@
           "in-development"
         ],
         "title": "MonoAtlas",
-        "description": "A framework for designing and maintaining the architecture of JavaScript and TypeScript repositories. It generates a project seed with an architecture contract, analyzes the dependency graph, and checks that the code respects the defined module boundaries and meets quality standards. It makes the codebase easier to navigate and gives AI agents a feedback loop so they can verify their changes and fix issues independently.",
+        "description": "A framework for designing and maintaining the architecture of JavaScript and TypeScript repositories.",
+        "descriptionDetail": "It generates a project seed with an architecture contract, analyzes the dependency graph, and checks that the code respects the defined module boundaries and meets quality standards. It makes the codebase easier to navigate and gives AI agents a feedback loop so they can verify their changes and fix issues independently.",
         "facts": [
           "Architecture",
           "TypeScript",
@@ -69,7 +70,8 @@
           "Echo2 integration"
         ],
         "anchor": "p7",
-        "description": "A Chrome extension that started as support for mapping accounting accounts to JPK_KR_PD markers for 2026/2027. It improves everyday work in Taxomatic through marker selection, local classification guidance, chart-of-accounts validation, and workflow shortcuts. Integrated with a stateful Echo2 application, with no confirmed public API for accounts and markers.",
+        "description": "A Chrome extension for mapping ledger accounts to JPK_KR_PD tags.",
+        "descriptionDetail": "It grew out of the need to tag accounts for 2026/2027. It improves everyday work in Taxomatic through tag selection, local classification guidance, chart-of-accounts validation, and workflow shortcuts. Integrated with a stateful Echo2 application, with no confirmed public API for accounts and tags.",
         "outcome": "CHROME WEB STORE · SELF-HOSTED .CRX · MULTIPLE CLIENTS",
         "details": [
           {
@@ -96,7 +98,8 @@
           "shipped"
         ],
         "title": "Bank Statement Converter",
-        "description": "A local application for an accounting firm. It converts non-standard bank statements—including HTML/MHTML, PDFs, and screenshots—into CSV files accepted by Taxomatic. The target format was reconstructed from examples provided by the client. The parser handles known structures and falls back to OCR when needed.",
+        "description": "A local app that converts non-standard bank statements into CSV files for Taxomatic.",
+        "descriptionDetail": "Built for an accounting firm, it handles HTML/MHTML, PDFs, and screenshots. The target format was reconstructed from examples provided by the client. The parser handles known structures and falls back to OCR when needed.",
         "facts": [
           "Python",
           "FastAPI",
@@ -134,7 +137,8 @@
           "in-development"
         ],
         "title": "Kukla2D",
-        "description": "A browser-based 2D character animator built with game assets in mind. It is designed to simplify the whole process—from preparing a character through rigging and animation to export—and eventually combine traditional animation tools with generative AI.",
+        "description": "A browser-based editor for animating 2D game characters.",
+        "descriptionDetail": "It is designed to simplify the whole process—from preparing a character through rigging and animation to export—and eventually combine traditional animation tools with generative AI.",
         "facts": [
           "Browser-based",
           "React",
@@ -169,7 +173,8 @@
           "in-development"
         ],
         "title": "TaxHelper",
-        "description": "A system designed to determine VAT rates reliably. Instead of asking an LLM for an answer directly, it structures legal sources, resolves cross-references between provisions, and prepares the data for a deterministic rules engine.",
+        "description": "A system designed to determine VAT rates reliably.",
+        "descriptionDetail": "Instead of asking an LLM for an answer directly, it structures legal sources, resolves cross-references between provisions, and prepares the data for a deterministic rules engine.",
         "facts": [
           "Python",
           "FastAPI",
@@ -203,7 +208,8 @@
           "prototype-paused"
         ],
         "title": "OrderHub POS/WMS",
-        "description": "A retail system prototype that grew directly out of my work in order picking. It attempts to combine products, inventory, offers, sales channels, orders, and picking into one coherent model instead of another standalone tool.",
+        "description": "A prototype for managing retail sales, inventory, and order picking.",
+        "descriptionDetail": "It grew directly out of my work in order picking. The project explores how to bring products, inventory, offers, sales channels, orders, and picking together in a single model.",
         "facts": [
           "domain modeling",
           "2D store graph",
@@ -241,7 +247,8 @@
           "public-beta"
         ],
         "title": "GPT IMG-2 SPRITESHEET PROCESSOR",
-        "description": "An attempt to stabilize AI-generated spritesheets using segmentation and vision models. The results did not meet the required quality, so the experiment ended with a different way of modeling the problem.",
+        "description": "An experiment in stabilizing AI-generated spritesheets.",
+        "descriptionDetail": "I used segmentation and vision models to stabilize the spritesheets. The results did not meet the required quality, so the experiment ended with a different way of modeling the problem.",
         "facts": [
           "Python",
           "gpt-img-2",

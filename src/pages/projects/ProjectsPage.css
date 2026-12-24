@@ -83,6 +83,7 @@
 .project-title-row h3 {
   min-width: 0;
   margin: 0;
+  color: var(--ink);
   font-family: var(--font-condensed);
   font-size: clamp(2.7rem, 5vw, 4.6rem);
   font-weight: 400;
@@ -94,12 +95,31 @@
   margin-top: 0;
 }
 
-.project-body > p {
+.project-description {
+  display: grid;
+  gap: 0.5rem;
   max-width: 650px;
-  margin: 1.4rem 0 2rem;
+  margin-block: 1.125rem 1.6rem;
+}
+
+.project-description__summary {
+  margin: 0;
+  color: var(--page-accent);
+  font-size: clamp(1.0625rem, 1rem + 0.22vw, 1.1875rem);
+  font-weight: 500;
+  line-height: 1.5;
+  text-wrap: balance;
+}
+
+:root:not(.dark) .project-description__summary {
+  color: color-mix(in srgb, var(--page-accent) 52%, var(--ink));
+}
+
+.project-description__detail {
+  margin: 0;
   color: var(--muted);
-  font-size: 1.05rem;
-  line-height: 1.7;
+  font-size: 0.9375rem;
+  line-height: 1.65;
 }
 
 .project-body ul {
@@ -118,17 +138,10 @@
   align-items: center;
   gap: clamp(1rem, 3vw, 2rem);
   min-width: 0;
-  margin-bottom: 1.5rem;
 }
 
 .project-facts-row .project-resource-action {
   margin-left: auto;
-}
-
-.project-body strong {
-  color: var(--page-accent);
-  font-size: 0.82rem;
-  text-transform: uppercase;
 }
 
 .project-content-button {

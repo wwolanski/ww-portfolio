@@ -108,6 +108,7 @@ export type Project = {
   readonly tags: readonly ProjectTag[];
   readonly title: string;
   readonly description: string;
+  readonly descriptionDetail?: string;
   readonly facts: readonly string[];
   readonly outcome: string;
   readonly anchor: string;
