@@ -116,7 +116,7 @@ export function SkillsPageContent({ site }: SkillsPageProps) {
           {stack.bands.map((band) => (
             <div className="skills-tools__group" key={band.title}>
               <strong>{band.title}</strong>
-              <div>{band.tools.map((tool) => <TechTag key={tool} name={tool} variant="badge" />)}</div>
+              <div>{band.tools.map((tool) => <TechTag key={tool} name={tool} />)}</div>
             </div>
           ))}
         </div>

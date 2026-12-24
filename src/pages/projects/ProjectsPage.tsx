@@ -7,6 +7,7 @@ import { InlineCopy } from '../../components/ui/InlineCopy';
 import { ProjectModal } from '../../components/ui/ProjectModal';
 import { ProjectBadge } from '../../components/ui/ProjectBadge';
 import { ProjectResourceAction } from '../../components/ui/ProjectResourceAction';
+import { TechTag } from '../../components/ui/TechTag';
 import { getProjectLogo } from '../../content/projectLogos';
 import type { Project } from '../../content/types';
 import type { SiteContent } from '../../content/siteContent';
@@ -120,7 +121,7 @@ function ProjectRow({ project, site, showProjectDetails, onOpen }: ProjectRowPro
           )}
         </div>
         <div className="project-facts-row">
-          <ul>{project.facts.map((fact) => <li key={fact} className="tag-chip"><InlineCopy copy={fact} /></li>)}</ul>
+          <ul>{project.facts.map((fact) => <li key={fact}><TechTag name={fact} /></li>)}</ul>
           <ProjectResourceAction project={project} locale={site.locale} messages={site.messages} />
         </div>
         {showProjectDetails && (

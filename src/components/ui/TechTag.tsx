@@ -1,6 +1,7 @@
 import { Icon } from '@iconify/react';
 
-import { getTechTagIcon, type TechTagIcon } from '../../content/techTags';
+import { getTechTagDefinition, type TechTagIcon } from '../../content/techTags';
+import { InlineCopy } from './InlineCopy';
 
 export type TechTagVariant = 'badge' | 'icon';
 
@@ -10,32 +11,38 @@ type TechTagProps = {
 };
 
 export function TechTag({ name, variant = 'badge' }: TechTagProps) {
-  const tagIcon = getTechTagIcon(name);
+  const tagIcon = getTechTagDefinition(name)?.icon;
+  const iconOnly = variant === 'icon' && tagIcon !== undefined;
 
   return (
     <span
-      className={`tech-tag tech-tag--${variant}`}
+      className={`tech-tag tech-tag--${iconOnly ? 'icon' : 'badge'}`}
       data-tech-tag={name}
-      title={variant === 'icon' ? name : undefined}
-      role={variant === 'icon' ? 'img' : undefined}
-      aria-label={variant === 'icon' ? name : undefined}
+      title={iconOnly ? name : undefined}
+      role={iconOnly ? 'img' : undefined}
+      aria-label={iconOnly ? name : undefined}
     >
-      <span className="tech-tag__icon" aria-hidden="true">
-        <TechTagIconView icon={tagIcon} />
-      </span>
-      {variant === 'badge' && <span className="tech-tag__label">{name}</span>}
+      {tagIcon && (
+        <span className="tech-tag__icon" aria-hidden="true">
+          <TechTagIconView icon={tagIcon} />
+        </span>
+      )}
+      {!iconOnly && <span className="tech-tag__label"><InlineCopy copy={name} /></span>}
     </span>
   );
 }
 
 function TechTagIconView({ icon }: { readonly icon: TechTagIcon }) {
   if (icon.kind === 'image') {
-    return <img src={icon.src} alt="" decoding="async" />;
+    return (
+      <img
+        className={icon.crop === 'start' ? 'tech-tag__image--crop-start' : undefined}
+        src={icon.src}
+        alt=""
+        decoding="async"
+      />
+    );
   }
 
-  if (icon.color === undefined) {
-    return <Icon icon={icon.name} width="1em" height="1em" aria-hidden="true" />;
-  }
-
-  return <Icon icon={icon.name} color={icon.color} width="1em" height="1em" aria-hidden="true" />;
+  return <Icon icon={icon.data} style={{ color: icon.color }} width="1em" height="1em" aria-hidden="true" />;
 }

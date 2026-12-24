@@ -61,6 +61,11 @@
   object-fit: contain;
 }
 
+.tech-tag__icon > .tech-tag__image--crop-start {
+  object-fit: cover;
+  object-position: left center;
+}
+
 .tech-tag__label {
   display: inline-block;
 }

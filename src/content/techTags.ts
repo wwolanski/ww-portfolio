@@ -1,7 +1,12 @@
+import type { IconifyIcon } from '@iconify/react';
+
 import codeGraphIcon from '../assets/tech/codegraph.webp';
 import comfyUiIcon from '../assets/tech/comfyui.webp';
 import context7Icon from '../assets/tech/context7.svg';
+import echo2Icon from '../assets/tech/echo2.png';
+import eliIcon from '../assets/tech/eli.ico';
 import googleStitchIcon from '../assets/tech/google-stitch.webp';
+import iconifyIcons from '../assets/tech/iconify-icons.json';
 import impeccableIcon from '../assets/tech/impeccable.webp';
 import reactFlowIcon from '../assets/tech/react-flow.ico';
 import rtkIcon from '../assets/tech/rtk.webp';
@@ -9,41 +14,42 @@ import baseUiIcon from '../assets/tech/base-ui.png';
 import radixUiIcon from '../assets/tech/radix-ui.png';
 import shadcnUiIcon from '../assets/tech/shadcn-ui.png';
 import tanstackQueryIcon from '../assets/tech/tanstack-query.png';
+import wxtIcon from '../assets/tech/wxt.svg';
+import zustandIcon from '../assets/tech/zustand.svg';
 
 export type TechTagIcon =
-  | { readonly kind: 'iconify'; readonly name: string; readonly color?: string }
-  | { readonly kind: 'image'; readonly src: string };
+  | { readonly kind: 'iconify'; readonly data: IconifyIcon; readonly color?: string }
+  | { readonly kind: 'image'; readonly src: string; readonly crop?: 'start' };
 
 export type TechTagDefinition = {
-  readonly icon: TechTagIcon;
+  readonly icon?: TechTagIcon;
 };
 
-function icon(name: string, color?: string): TechTagIcon {
-  return color === undefined ? { kind: 'iconify', name } : { kind: 'iconify', name, color };
+function icon(name: keyof typeof iconifyIcons, color?: string): TechTagIcon {
+  const data = iconifyIcons[name];
+  return color === undefined ? { kind: 'iconify', data } : { kind: 'iconify', data, color };
 }
 
 function image(src: string): TechTagIcon {
   return { kind: 'image', src };
 }
 
-// Used explicitly for technologies whose final brand asset will be added later.
-const temporaryIcon = icon('lucide:code-2');
+const postgresqlIcon = icon('skill-icons:postgresql-dark');
+const openAiIcon = icon('simple-icons:openai');
 
-/**
- * Every label used by the practical technology list has one entry here.
- * Iconify handles standard icon sets; local images are reserved for custom
- * assets and the few icons that already exist in the portfolio materials.
- */
+// Badge labels from Skills and Projects share the same local icon assets.
 export const TECH_TAG_REGISTRY = {
   // Frontend
   React: { icon: icon('skill-icons:react-dark') },
   TypeScript: { icon: icon('skill-icons:typescript') },
   'TanStack Query': { icon: image(tanstackQueryIcon) },
   XState: { icon: icon('simple-icons:xstate') },
-  Zustand: { icon: icon('devicon:zustand') },
+  Zustand: { icon: image(zustandIcon) },
   'React Flow': { icon: image(reactFlowIcon) },
   PixiJS: { icon: icon('devicon:pixijs') },
-  IndexedDB: { icon: temporaryIcon },
+  IndexedDB: {},
+  'Chrome · Manifest V3': { icon: icon('logos:chrome') },
+  WXT: { icon: image(wxtIcon) },
 
   // UI Systems
   'Tailwind CSS': { icon: icon('skill-icons:tailwindcss-dark') },
@@ -58,22 +64,28 @@ export const TECH_TAG_REGISTRY = {
   SQLAlchemy: { icon: icon('simple-icons:sqlalchemy') },
   Celery: { icon: icon('simple-icons:celery') },
   OpenAPI: { icon: icon('devicon:openapi') },
+  'Echo2 integration': { icon: { kind: 'image', src: echo2Icon, crop: 'start' } },
+  'ELI API': { icon: image(eliIcon) },
 
   // Data & Search
-  PostgreSQL: { icon: icon('skill-icons:postgresql-dark') },
+  PostgreSQL: { icon: postgresqlIcon },
   Redis: { icon: icon('skill-icons:redis-dark') },
-  pgvector: { icon: temporaryIcon },
+  pgvector: { icon: postgresqlIcon },
+  'PostgreSQL + pgvector': { icon: postgresqlIcon },
   Qdrant: { icon: icon('simple-icons:qdrant', '#DC244C') },
 
   // AI & Coding Agents
   Cursor: { icon: icon('simple-icons:cursor') },
-  Codex: { icon: icon('simple-icons:openai') },
+  Codex: { icon: openAiIcon },
   Claude: { icon: icon('simple-icons:anthropic') },
-  'OpenAI API': { icon: icon('simple-icons:openai') },
+  'OpenAI API': { icon: openAiIcon },
   'Gemini API': { icon: icon('simple-icons:googlegemini') },
   OpenRouter: { icon: icon('simple-icons:openrouter') },
   'LM Studio': { icon: icon('simple-icons:lmstudio') },
   ComfyUI: { icon: image(comfyUiIcon) },
+  'gpt-img-2': { icon: openAiIcon },
+  'Qwen3-VL': { icon: icon('logos:qwen-icon') },
+  SAM3: { icon: icon('logos:meta-icon') },
 
   // MCP
   Context7: { icon: image(context7Icon) },
@@ -87,7 +99,7 @@ export const TECH_TAG_REGISTRY = {
   Impeccable: { icon: image(impeccableIcon) },
 
   // Quality & Delivery
-  'CI/CD': { icon: icon('lucide:workflow') },
+  'CI/CD': {},
   Git: { icon: icon('skill-icons:git') },
   GitHub: { icon: icon('simple-icons:github') },
   Docker: { icon: icon('skill-icons:docker') },
@@ -95,6 +107,7 @@ export const TECH_TAG_REGISTRY = {
   pytest: { icon: icon('devicon:pytest') },
   Playwright: { icon: icon('simple-icons:playwright') },
   ESLint: { icon: icon('devicon:eslint') },
+  Oxlint: { icon: icon('simple-icons:oxc') },
   Knip: { icon: icon('simple-icons:knip', '#F56E0F') },
 } satisfies Readonly<Record<string, TechTagDefinition>>;
 
@@ -106,8 +119,4 @@ export function getTechTagDefinition(name: string): TechTagDefinition | undefine
   }
 
   return TECH_TAG_REGISTRY[name as TechTagName];
-}
-
-export function getTechTagIcon(name: string): TechTagIcon {
-  return getTechTagDefinition(name)?.icon ?? temporaryIcon;
 }

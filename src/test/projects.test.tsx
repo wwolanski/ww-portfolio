@@ -105,6 +105,33 @@ describe('project content system', () => {
     expect(container.querySelectorAll('.project-badge')).toHaveLength(projects.flatMap((project) => project.tags).length);
   });
 
+  it.each([
+    ['pl', 'Architektura'],
+    ['en', 'Architecture'],
+  ] as const)('uses the shared technology badges on the %s page', (locale, architectureLabel) => {
+    const site = getSiteContent(locale);
+    const { container } = renderPage(<ProjectsPageContent site={site} />);
+
+    for (const project of site.portfolio.projects.selected.projects) {
+      const badges = getProjectRow(container, project.slug).querySelectorAll<HTMLElement>('.project-facts-row [data-tech-tag]');
+
+      expect(Array.from(badges, (badge) => badge.dataset.techTag)).toEqual(project.facts);
+    }
+
+    for (const name of ['React', 'Python', 'Oxlint', 'WXT', 'Chrome · Manifest V3']) {
+      const badge = container.querySelector(`[data-tech-tag="${name}"]`);
+
+      expect(badge?.querySelector('.tech-tag__icon')).toHaveAttribute('aria-hidden', 'true');
+    }
+
+    for (const name of [architectureLabel, 'domain modeling', 'routing experiments']) {
+      const badge = container.querySelector(`[data-tech-tag="${name}"]`);
+
+      expect(badge).toHaveTextContent(name);
+      expect(badge?.querySelector('.tech-tag__icon')).not.toBeInTheDocument();
+    }
+  });
+
   it('opens a project gallery directly from the list and restores focus on close', async () => {
     const user = userEvent.setup();
     const { container } = renderPage(<ProjectsPageContent site={polishSite} />);
