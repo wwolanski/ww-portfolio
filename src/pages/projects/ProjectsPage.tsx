@@ -12,9 +12,12 @@ import type { Project } from '../../content/types';
 import type { SiteContent } from '../../content/siteContent';
 import { getLocalizedPath } from '../../routing/locale';
 
-type ProjectsPageProps = { readonly site: SiteContent };
+type ProjectsPageProps = {
+  readonly site: SiteContent;
+  readonly showProjectDetails?: boolean;
+};
 
-export function ProjectsPageContent({ site }: ProjectsPageProps) {
+export function ProjectsPageContent({ site, showProjectDetails = true }: ProjectsPageProps) {
   const { projects: content } = site.portfolio;
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
@@ -47,7 +50,15 @@ export function ProjectsPageContent({ site }: ProjectsPageProps) {
     <>
       <section className="content-section">
         <div className="project-list">
-          {content.selected.projects.map((project) => <ProjectRow key={project.slug} project={project} site={site} onOpen={openProject} />)}
+          {content.selected.projects.map((project) => (
+            <ProjectRow
+              key={project.slug}
+              project={project}
+              site={site}
+              showProjectDetails={showProjectDetails}
+              onOpen={openProject}
+            />
+          ))}
         </div>
       </section>
 
@@ -69,16 +80,17 @@ export function ProjectsPageContent({ site }: ProjectsPageProps) {
 type ProjectRowProps = {
   readonly project: Project;
   readonly site: SiteContent;
+  readonly showProjectDetails: boolean;
   readonly onOpen: (project: Project, trigger: HTMLButtonElement) => void;
 };
 
-function ProjectRow({ project, site, onOpen }: ProjectRowProps) {
+function ProjectRow({ project, site, showProjectDetails, onOpen }: ProjectRowProps) {
   const contentLabel = site.messages.projectContent.caseStudy;
   const contentAriaLabel = site.messages.projectContent.openCaseStudy(project.title);
   const logo = getProjectLogo(project.slug);
 
   return (
-    <article className="project-row" data-project-slug={project.slug}>
+    <article className="project-row" id={showProjectDetails ? undefined : project.anchor} data-project-slug={project.slug}>
       <div className="project-meta">
         <span>{project.index}</span>
         <span>{project.category}</span>
@@ -106,9 +118,11 @@ function ProjectRow({ project, site, onOpen }: ProjectRowProps) {
           <ProjectResourceAction project={project} locale={site.locale} messages={site.messages} />
         </div>
         <strong><InlineCopy copy={project.outcome} /></strong>
-        <div className="project-details" id={project.anchor}>
-          {project.details.map((detail) => <div key={detail.label}><b><InlineCopy copy={detail.label} /></b><span><InlineCopy copy={detail.text} /></span></div>)}
-        </div>
+        {showProjectDetails && (
+          <div className="project-details" id={project.anchor}>
+            {project.details.map((detail) => <div key={detail.label}><b><InlineCopy copy={detail.label} /></b><span><InlineCopy copy={detail.text} /></span></div>)}
+          </div>
+        )}
       </div>
     </article>
   );

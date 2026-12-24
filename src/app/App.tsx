@@ -30,7 +30,7 @@ function LocalizedRoutes() {
         <Route index element={<HomePage site={site} />} />
         <Route element={<DetailPageRoute site={site} />}>
           <Route path="about" element={<AboutPageContent site={site} />} />
-          <Route path="projects" element={<ProjectsPageContent site={site} />} />
+          <Route path="projects" element={<ProjectsPageContent site={site} showProjectDetails={false} />} />
           <Route path="skills" element={<SkillsPageContent site={site} />} />
           <Route path="blog" element={<BlogPageContent site={site} />} />
         </Route>
