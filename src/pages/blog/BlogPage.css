@@ -66,6 +66,7 @@
   max-width: 680px;
   margin-bottom: 1.5rem;
   font-size: 1.05rem;
+  font-style: italic;
 }
 
 .mdx-content ul.blog-article-header__tags {
@@ -163,8 +164,15 @@
 .blog-article-body p {
   max-width: 630px;
   margin: 0;
-  color: var(--muted);
   line-height: 1.65;
+}
+
+:is(.blog-article-header, .blog-article-body) > p {
+  color: color-mix(in srgb, var(--muted) 96%, var(--surface));
+}
+
+.dark :is(.blog-article-header, .blog-article-body) > p {
+  color: color-mix(in srgb, var(--muted) 80%, var(--surface));
 }
 
 @media (max-width: 760px) {
